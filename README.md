@@ -106,7 +106,7 @@ environment variable, listed in `.env.example`. `python -m pytest` runs the test
 - [**Connecting a supplier system**](docs/erp.md): the backend contract, an ERP round trip in 10 minutes, the dictionary mapped to ERP fields.
 - [**Decision records**](docs/adr/README.md): why the protocol is the way it is.
 - [**The directory and the product index**](docs/directory.md) (draft): how a supplier registers, and how an agent finds who sells a CIP 13 or EAN 13 code.
-- [**Donations of unsold parapharmacy**](docs/donation.md) (draft): the file a pharmacist deposits himself on a donation partner's platform, and the three messages for a partner that runs an agent.
+- [**Donations of unsold parapharmacy**](docs/donation.md) (draft): the file a pharmacist deposits himself on a donation partner's platform, and the three messages for a partner that runs an agent. [Version française](docs/donation-fr.md).
 - [**The guide**](docs/guide.md): the complete guide for a supplier's IT staff, installation and configuration included. [Version française](docs/guide-fr.md).
 - The dictionary itself: [`schema/`](schema/), with an example of each message in [`schema/exemples/`](schema/exemples/).
 

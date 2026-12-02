@@ -19,7 +19,8 @@ version number, carried in every message and in the extension URI; see section 1
   `quantite`, `prix_ht`, `total_ht`, `peremption`), the donation slip, and three draft messages
   for a partner that runs an agent (`offre_de_don`, `reponse_don`, `recu_de_don`). The value at
   cost of the donated products travels, stated by the donor, to a donation partner only
-  (ADR 0008 proposed). Dictionary version 1 and the order messages do not change.
+  (ADR 0008 proposed). Dictionary version 1 and the order messages do not change. The page
+  exists in French, [`docs/donation-fr.md`](docs/donation-fr.md).
 
 ## 0.1 (12 November 2026)
 

@@ -97,3 +97,18 @@ def test_le_fichier_du_pharmacien():
         nombre = lambda s: float(s.replace(",", "."))  # noqa: E731
         assert abs(int(quantite) * nombre(prix) - nombre(total)) < 0.005
     assert not any(ligne.lower().startswith(("total", ";")) for ligne in lignes[1:]), "pas de ligne de total"
+
+
+def test_les_deux_pages_restent_jumelles():
+    import re
+    docs = RACINE.parent
+    en = (docs / "donation.md").read_text(encoding="utf-8")
+    fr = (docs / "donation-fr.md").read_text(encoding="utf-8")
+    for niveau in (2, 3):
+        motif = rf"^{'#' * niveau} (?!#)"
+        assert len(re.findall(motif, en, re.M)) == len(re.findall(motif, fr, re.M)), f"titres de niveau {niveau}"
+    # les mêmes paragraphes numérotés, les mêmes noms entre accents graves, les mêmes lignes de tableau
+    numeros = r"^(\d\.\d)\. "
+    assert re.findall(numeros, en, re.M) == re.findall(numeros, fr, re.M)
+    assert sorted(set(re.findall(r"`([^`]+)`", en))) == sorted(set(re.findall(r"`([^`]+)`", fr)))
+    assert en.count("\n|") == fr.count("\n|")
