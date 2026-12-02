@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pharma2a:offre_de_don:1",
+  "title": "Offre de don",
+  "description": "Des produits qu'une officine propose de donner, envoyés à un partenaire de dons qu'elle a choisi (compétence « proposer_don »). Seule exception à la règle « aucun prix » du dictionnaire : la valeur d'achat HT des lignes, qui fonde le reçu fiscal, voyage si et seulement si le pharmacien l'a décidé (« valeurs_jointes »), et seulement vers un partenaire de dons. Jamais de prix de vente, de marge, de vente ni de donnée patient.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reference_don",
+    "date",
+    "officine",
+    "valeurs_jointes",
+    "etat_confirme",
+    "lignes"
+  ],
+  "properties": {
+    "version": {
+      "const": "1",
+      "description": "Version du dictionnaire. Toujours « 1 » pour ce schéma."
+    },
+    "reference_don": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[A-Z0-9][A-Z0-9 ._/-]*$",
+      "description": "Référence de l'offre de don chez l'officine (ex. DON-2026-0001). Unique par officine. Le partenaire la rappelle dans chaque réponse et sur le reçu."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date d'émission de l'offre, au format AAAA-MM-JJ."
+    },
+    "officine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nom",
+        "adresse_enlevement"
+      ],
+      "description": "L'officine qui donne.",
+      "properties": {
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Enseigne de l'officine."
+        },
+        "cip_officine": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{7}$",
+          "description": "Identifiant CIP de l'officine (7 chiffres), si connu."
+        },
+        "raison_sociale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "Raison sociale de l'officine, au nom de laquelle le reçu fiscal est émis, si connue."
+        },
+        "siren": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{9}$",
+          "description": "SIREN de l'officine (9 chiffres), pour le reçu fiscal, si connu."
+        },
+        "telephone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Téléphone pour organiser l'enlèvement."
+        },
+        "adresse_enlevement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ligne1",
+            "code_postal",
+            "ville"
+          ],
+          "description": "Adresse où enlever les produits, validée par le pharmacien au moment de l'envoi.",
+          "properties": {
+            "ligne1": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Numéro et voie."
+            },
+            "ligne2": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Complément, sinon null."
+            },
+            "code_postal": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Code postal."
+            },
+            "ville": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Ville."
+            },
+            "pays": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z]{2}$",
+              "description": "Code pays ISO à deux lettres, FR par défaut."
+            }
+          }
+        },
+        "horaires_enlevement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Quand passer, en clair (ex. « du lundi au samedi, 9 h à 12 h »), sinon null."
+        }
+      }
+    },
+    "valeurs_jointes": {
+      "type": "boolean",
+      "description": "true : le pharmacien a décidé de joindre la valeur d'achat HT de chaque ligne, pour le reçu fiscal. false : aucune valeur ne voyage, chaque « valeur_achat_ht_unitaire » vaut null."
+    },
+    "etat_confirme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "neufs_non_ouverts",
+        "le"
+      ],
+      "description": "Ce que le pharmacien a confirmé avant l'envoi.",
+      "properties": {
+        "neufs_non_ouverts": {
+          "const": true,
+          "description": "Les produits sont neufs, non ouverts, dans leur emballage d'origine. Une offre ne part pas sans cette confirmation."
+        },
+        "le": {
+          "type": "string",
+          "format": "date",
+          "description": "Date de la confirmation."
+        }
+      }
+    },
+    "lignes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Les produits proposés, une ligne par code.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ean13",
+          "libelle",
+          "quantite"
+        ],
+        "properties": {
+          "ean13": {
+            "type": "string",
+            "pattern": "^[0-9]{13}$",
+            "description": "Code EAN 13 du produit (13 chiffres). C'est la clé de la ligne."
+          },
+          "libelle": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Désignation du produit, indicative ; le code fait foi."
+          },
+          "quantite": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Nombre d'unités de vente proposées."
+          },
+          "valeur_achat_ht_unitaire": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Valeur d'achat HT d'une unité, telle que l'officine la connaît (prix d'achat moyen pondéré, remises comprises quand le logiciel les donne). null si les valeurs ne sont pas jointes ou si l'officine ne la connaît pas : rien n'est inventé."
+          },
+          "date_peremption": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Date de péremption du lot proposé, si le pharmacien l'a notée, sinon null."
+          },
+          "emballage_abime": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "true si l'emballage extérieur est légèrement abîmé (le produit, lui, est intact). null si non précisé."
+          }
+        }
+      }
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Un mot libre du pharmacien au partenaire, sinon null."
+    },
+    "agent": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "nom"
+      ],
+      "description": "Quel agent écrit, et quel pharmacien a validé l'envoi.",
+      "properties": {
+        "nom": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nom de l'agent de l'officine (ex. Artemis)."
+        },
+        "signataire": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Le pharmacien qui a validé l'offre."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "valeurs_jointes": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lignes": {
+            "items": {
+              "properties": {
+                "valeur_achat_ht_unitaire": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

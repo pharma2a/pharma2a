@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pharma2a:reponse_don:1",
+  "title": "Réponse à une offre de don",
+  "description": "La réponse du partenaire de dons, ligne par ligne : ce qu'il accepte, ce qu'il refuse et pourquoi, et quand il enlève. Artefact de données attaché à la tâche de l'offre. Rien n'est accepté automatiquement côté officine : un refus partiel met la tâche en attente du pharmacien.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reference_don",
+    "lignes"
+  ],
+  "properties": {
+    "version": {
+      "const": "1",
+      "description": "Version du dictionnaire."
+    },
+    "reference_don": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[A-Z0-9][A-Z0-9 ._/-]*$",
+      "description": "Référence de l'offre de don chez l'officine (ex. DON-2026-0001). Unique par officine. Le partenaire la rappelle dans chaque réponse et sur le reçu."
+    },
+    "numero_don_partenaire": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Le numéro donné au don par le partenaire, sinon null."
+    },
+    "date_enlevement_prevue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Date d'enlèvement prévue, si le partenaire l'a fixée, sinon null."
+    },
+    "creneau_enlevement": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Créneau en clair (ex. « matin »), sinon null."
+    },
+    "lignes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ean13",
+          "quantite_acceptee"
+        ],
+        "properties": {
+          "ean13": {
+            "type": "string",
+            "pattern": "^[0-9]{13}$",
+            "description": "Code EAN 13 du produit (13 chiffres). C'est la clé de la ligne."
+          },
+          "quantite_acceptee": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unités que le partenaire accepte d'enlever. 0 : ligne refusée."
+          },
+          "motif_refus": {
+            "enum": [
+              "medicament",
+              "ouvert_ou_abime",
+              "perime",
+              "hors_categorie",
+              "quantite",
+              "autre",
+              null
+            ],
+            "description": "Pourquoi la ligne n'est pas acceptée en entier, sinon null."
+          },
+          "commentaire": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Précision libre, sinon null."
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "Les conditions du partenaire pour ce don. Elles viennent du partenaire, jamais de l'officine.",
+      "properties": {
+        "frais_ht": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Ce que le partenaire facture pour ce don (commission), en euros HT, sinon null."
+        },
+        "reduction_estimee_ht": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "La réduction d'impôt que le partenaire estime, en euros, sinon null. Une estimation du partenaire, pas un engagement."
+        }
+      }
+    },
+    "commentaire": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mot libre du partenaire, sinon null."
+    }
+  }
+}

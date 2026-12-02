@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "reference_don": "DON-2026-0001",
+  "numero_don_partenaire": "NW-48213",
+  "date_enlevement_prevue": "2026-12-04",
+  "creneau_enlevement": "matin",
+  "lignes": [
+    {
+      "ean13": "3522930028437",
+      "quantite_acceptee": 20,
+      "motif_refus": null,
+      "commentaire": null
+    },
+    {
+      "ean13": "3282770400588",
+      "quantite_acceptee": 0,
+      "motif_refus": "quantite",
+      "commentaire": "au-delà du besoin des associations ce mois-ci"
+    }
+  ],
+  "conditions": {
+    "frais_ht": 12.8,
+    "reduction_estimee_ht": 96.0
+  },
+  "commentaire": "Enlèvement jeudi matin."
+}

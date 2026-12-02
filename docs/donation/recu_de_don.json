@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pharma2a:recu_de_don:1",
+  "title": "Reçu de don",
+  "description": "Ce qui a été réellement enlevé, et le reçu fiscal. Artefact de données qui termine la tâche de l'offre. Un reçu peut couvrir plusieurs enlèvements : il les cite par leurs références.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "reference_don",
+    "date_enlevement",
+    "lignes"
+  ],
+  "properties": {
+    "version": {
+      "const": "1",
+      "description": "Version du dictionnaire."
+    },
+    "reference_don": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[A-Z0-9][A-Z0-9 ._/-]*$",
+      "description": "Référence de l'offre de don chez l'officine (ex. DON-2026-0001). Unique par officine. Le partenaire la rappelle dans chaque réponse et sur le reçu."
+    },
+    "numero_don_partenaire": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Le numéro du don chez le partenaire, sinon null."
+    },
+    "date_enlevement": {
+      "type": "string",
+      "format": "date",
+      "description": "Date à laquelle les produits ont été enlevés."
+    },
+    "lignes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ean13",
+          "quantite_enlevee"
+        ],
+        "properties": {
+          "ean13": {
+            "type": "string",
+            "pattern": "^[0-9]{13}$",
+            "description": "Code EAN 13 du produit (13 chiffres). C'est la clé de la ligne."
+          },
+          "quantite_enlevee": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Unités réellement enlevées."
+          }
+        }
+      }
+    },
+    "recu_fiscal": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "numero",
+        "emetteur",
+        "date"
+      ],
+      "description": "Le reçu fiscal, quand il est émis ; null tant qu'il ne l'est pas.",
+      "properties": {
+        "numero": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Numéro du reçu."
+        },
+        "emetteur": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Qui l'émet (l'association bénéficiaire ou le partenaire)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date d'émission."
+        },
+        "valeur_retenue_ht": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "La valeur du don retenue sur le reçu, en euros HT, sinon null."
+        },
+        "references_couvertes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[A-Z0-9][A-Z0-9 ._/-]*$",
+            "description": "Référence de l'offre de don chez l'officine (ex. DON-2026-0001). Unique par officine. Le partenaire la rappelle dans chaque réponse et sur le reçu."
+          },
+          "description": "Les autres références de don couvertes par le même reçu, sinon null."
+        }
+      }
+    },
+    "commentaire": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mot libre, sinon null."
+    }
+  }
+}
