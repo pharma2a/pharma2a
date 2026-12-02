@@ -1,4 +1,7 @@
+<!-- This page has a French version, docs/donation-fr.md: any change goes into both. tests/test_don.py checks they stay twins. -->
 # Donations of unsold parapharmacy
+
+[Version française](donation-fr.md)
 
 **Status:** draft, not part of PharmA2A 0.1 · **Decision record:** [ADR 0008](adr/0008-donation-value-stated-by-the-donor.md)
 
