@@ -1,0 +1,48 @@
+{
+  "version": "1",
+  "reference_don": "DON-2026-0001",
+  "date": "2026-12-02",
+  "officine": {
+    "nom": "Pharmacie de l'Exemple",
+    "cip_officine": "2000001",
+    "raison_sociale": "Pharmacie de l'Exemple",
+    "siren": "123456782",
+    "telephone": "02 00 00 00 00",
+    "adresse_enlevement": {
+      "ligne1": "1 rue de la Pharmacie",
+      "ligne2": null,
+      "code_postal": "44000",
+      "ville": "Nantes",
+      "pays": "FR"
+    },
+    "horaires_enlevement": "du lundi au samedi, 9 h à 12 h"
+  },
+  "valeurs_jointes": true,
+  "etat_confirme": {
+    "neufs_non_ouverts": true,
+    "le": "2026-12-02"
+  },
+  "lignes": [
+    {
+      "ean13": "3522930028437",
+      "libelle": "CREME MAINS DUO 75ML",
+      "quantite": 20,
+      "valeur_achat_ht_unitaire": 8.0,
+      "date_peremption": "2027-09-30",
+      "emballage_abime": false
+    },
+    {
+      "ean13": "3282770400588",
+      "libelle": "COMPLEMENT CHEVEUX CPR FL90",
+      "quantite": 6,
+      "valeur_achat_ht_unitaire": 23.13,
+      "date_peremption": "2027-03-31",
+      "emballage_abime": null
+    }
+  ],
+  "message": null,
+  "agent": {
+    "nom": "Artemis",
+    "signataire": "Dr Exemple"
+  }
+}

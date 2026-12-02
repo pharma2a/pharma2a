@@ -14,6 +14,12 @@ version number, carried in every message and in the extension URI; see section 1
   `python -m pharma2a.reseau`: a list of links (SIREN, name, domain), every supplier verified
   at the source, and for each CIP 13 or EAN 13 code the verified suppliers that list it, no
   price.
+- Draft: donations of unsold parapharmacy, [`docs/donation.md`](docs/donation.md): the CSV file
+  the pharmacist deposits himself on a donation partner's platform (`ean`, `produit`,
+  `quantite`, `prix_ht`, `total_ht`, `peremption`), the donation slip, and three draft messages
+  for a partner that runs an agent (`offre_de_don`, `reponse_don`, `recu_de_don`). The value at
+  cost of the donated products travels, stated by the donor, to a donation partner only
+  (ADR 0008 proposed). Dictionary version 1 and the order messages do not change.
 
 ## 0.1 (12 November 2026)
 

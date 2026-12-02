@@ -1,0 +1,20 @@
+{
+  "version": "1",
+  "reference_don": "DON-2026-0001",
+  "numero_don_partenaire": "NW-48213",
+  "date_enlevement": "2026-12-04",
+  "lignes": [
+    {
+      "ean13": "3522930028437",
+      "quantite_enlevee": 20
+    }
+  ],
+  "recu_fiscal": {
+    "numero": "RF-2026-1187",
+    "emetteur": "Association Exemple Solidarité",
+    "date": "2026-12-10",
+    "valeur_retenue_ht": 160.0,
+    "references_couvertes": null
+  },
+  "commentaire": null
+}
