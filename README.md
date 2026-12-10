@@ -110,12 +110,11 @@ environment variable, listed in `.env.example`. `python -m pytest` runs the test
 - [**The guide**](docs/guide.md): the complete guide for a supplier's IT staff, installation and configuration included. [Version française](docs/guide-fr.md).
 - The dictionary itself: [`schema/`](schema/), with an example of each message in [`schema/exemples/`](schema/exemples/).
 
-## Where it is used
+## Ordering from a supplier that runs no agent
 
-The pharmacy buying agent that SyderaAI (Paris) runs for its pharmacies speaks PharmA2A with
-their suppliers. No supplier runs an agent yet, so that buying agent hosts the supplier email bridge for each supplier: the supplier gets a clear mail with the order in its body, answers as usual,
-and the bridge transcribes the answer into the dictionary. The day a supplier serves its own
-agent, the pharmacy changes one URL.
+Until a supplier serves its own agent, the email bridge stands in for it: the supplier gets a
+clear mail with the order in its body, answers as usual, and the bridge transcribes the answer
+into the dictionary. The day the supplier serves its own agent, the pharmacy changes one URL.
 
 ## Agents
 
@@ -123,7 +122,6 @@ Pharmacy buying agents that speak PharmA2A:
 
 | Agent | Publisher |
 |---|---|
-| Mercury | SyderaAI, Paris |
 
 To add yours, open a pull request that adds one line to this table: the agent's name, its
 publisher, and a contact. Pour ajouter le vôtre, ouvrez une pull request qui ajoute une
